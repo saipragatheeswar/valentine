@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Match 💖🏀</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Intro Screen */
+        .intro {
+            position: fixed;
+            inset: 0;
+            background: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-size: 28px;
+            z-index: 10;
+            animation: fadeOut 3s 2s forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            width: 380px;
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #ff4b8d;
+        }
+
+        .scoreboard {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .button-area {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 15px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #yesBtn {
+            background: #ff4b8d;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255, 75, 141, 0.5);
+        }
+
+        #noBtn {
+            background: #6c757d;
+            color: white;
+            position: relative;
+        }
+
+        #message {
+            display: none;
+            margin-top: 15px;
+            font-size: 18px;
+            color: #c2185b;
+            animation: fadeIn 1s forwards;
+        }
+
+        video {
+            display: none;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 15px;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            top: -10px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* REAL Basketball Style */
+        .basketball {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 30% 30%, #ffcc80, #ff7f00 60%),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0px,
+                    transparent 28px,
+                    black 28px,
+                    black 30px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent 0px,
+                    transparent 28px,
+                    black 28px,
+                    black 30px
+                );
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.4);
+            animation: floatUp linear infinite;
+            opacity: 0.85;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            to {
+                transform: translateY(-10vh) rotate(360deg);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="intro">
+    🏀 FINAL MATCH 🏀
+    <small style="font-size:16px;margin-top:10px;">
+        Love Championship 2026
+    </small>
+</div>
+
+<div class="card">
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <div class="scoreboard">
+        🏀 Love Score <br>
+        Me ❤️ 100 | You 🏀 100
+    </div>
+
+    <div class="button-area">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="message">
+        Forever starts now 💍✨ 🏀💖
+    </div>
+
+    <video id="valVideo" controls muted>
+        <source src="1.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const area = document.querySelector(".button-area");
+    const message = document.getElementById("message");
+    const video = document.getElementById("valVideo");
+
+    // Escape NO button
+    noBtn.addEventListener("mouseover", function() {
+        const maxX = area.clientWidth - noBtn.offsetWidth;
+        const maxY = area.clientHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // YES click
+    yesBtn.addEventListener("click", function() {
+        message.style.display = "block";
+        video.style.display = "block";
+        video.play();
+        createConfetti();
+    });
+
+    // Confetti effect
+    function createConfetti() {
+        for (let i = 0; i < 80; i++) {
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.backgroundColor =
+                ["#ff4b8d", "#ffcc00", "#00c2ff", "#6f42c1"][Math.floor(Math.random() * 4)];
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 5000);
+        }
+    }
+
+    // Floating Basketballs
+    function createBasketballs() {
+        for (let i = 0; i < 15; i++) {
+            const ball = document.createElement("div");
+            ball.classList.add("basketball");
+            ball.style.left = Math.random() * 100 + "vw";
+            ball.style.animationDuration = (Math.random() * 10 + 10) + "s";
+            ball.style.animationDelay = Math.random() * 5 + "s";
+            document.body.appendChild(ball);
+        }
+    }
+
+    createBasketballs();
+
+</script>
+
+</body>
+</html>
